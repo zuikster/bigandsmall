@@ -1,0 +1,149 @@
+{
+ "date": "2026-12-25",
+ "pairs": [
+  {
+   "a": {
+    "src": "nasa",
+    "id": "PIA11435",
+    "title": "Tycho’s supernova remnant",
+    "text": "What is left of an exploded star, in X-ray and infrared light.",
+    "credit": "NASA/MPIA/Calar Alto Observatory, Spitzer and Chandra space telescopes",
+    "url": "https://images.nasa.gov/details/PIA11435",
+    "img": "img/nasa-PIA11435.webp",
+    "w": 943,
+    "h": 945
+   },
+   "b": {
+    "src": "cil",
+    "id": "40338",
+    "title": "Prairie hollyhock pollen",
+    "text": "One grain, about 90 micrometres across, treated with acid to show the structure of its wall.",
+    "credit": "Louisa Howard, Cell Image Library, CIL:40338, public domain",
+    "url": "https://www.cellimagelibrary.org/images/40338",
+    "img": "img/cil-40338.webp",
+    "w": 1600,
+    "h": 1190
+   }
+  },
+  {
+   "a": {
+    "src": "nasa",
+    "id": "PIA19410",
+    "title": "Apollodorus crater, Mercury",
+    "text": "The crater is 42 kilometres across. Troughs called Pantheon Fossae spread out from it on all sides.",
+    "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington",
+    "url": "https://images.nasa.gov/details/PIA19410",
+    "img": "img/nasa-PIA19410.webp",
+    "w": 1600,
+    "h": 900
+   },
+   "b": {
+    "src": "cdc",
+    "id": "8771",
+    "title": "Dogwood flower bud",
+    "text": "The tip of a tiny bud from the centre of a dogwood blossom. The picture is about 1 millimetre wide.",
+    "credit": "Janice Haney Carr, CDC Public Health Image Library, public domain",
+    "url": "https://wwwn.cdc.gov/phil/Details.aspx?pid=8771",
+    "img": "img/cdc-8771.webp",
+    "w": 1600,
+    "h": 937
+   }
+  },
+  {
+   "a": {
+    "src": "nasa",
+    "id": "PIA01384",
+    "title": "Great Red Spot, Jupiter",
+    "text": "The storm is at the upper right. Photographed by Voyager 1 through colour filters.",
+    "credit": "NASA/JPL",
+    "url": "https://images.nasa.gov/details/PIA01384",
+    "img": "img/nasa-PIA01384.webp",
+    "w": 1600,
+    "h": 1351
+   },
+   "b": {
+    "src": "wellcome",
+    "id": "gged5924",
+    "title": "Vitamin C",
+    "text": "Crystals seen through a microscope.",
+    "credit": "Kevin Mackenzie, University of Aberdeen, Wellcome Collection, CC BY 4.0",
+    "url": "https://wellcomecollection.org/works/qvq87ykb",
+    "img": "img/wellcome-gged5924.webp",
+    "w": 1600,
+    "h": 1267
+   }
+  },
+  {
+   "a": {
+    "src": "nasa",
+    "id": "PIA08912",
+    "title": "Saturn’s A ring",
+    "text": "The outer part of the ring. The wide dark band is the Encke Gap, seen by the Cassini spacecraft.",
+    "credit": "NASA/JPL/Space Science Institute",
+    "url": "https://images.nasa.gov/details/PIA08912",
+    "img": "img/nasa-PIA08912.webp",
+    "w": 1020,
+    "h": 1020
+   },
+   "b": {
+    "src": "nffa",
+    "id": "Fibres/L9_734dacf5644fdff61588abeec1bff927/28300288/576096",
+    "title": "Fibres",
+    "text": "The archive does not say what they are. The picture is about a fifth of a millimetre wide.",
+    "credit": "Aversa, Modarres, Cozzini and Ciancio, NFFA-Europe SEM dataset, CC BY 4.0, label cropped",
+    "url": "https://b2share.eudat.eu/records/t2v4p-2x965",
+    "img": "img/nffa-L9_734dacf5644fdff61588abeec1bff927.webp",
+    "w": 1024,
+    "h": 634
+   }
+  },
+  {
+   "a": {
+    "src": "nasa",
+    "id": "PIA19941",
+    "title": "Dunes, Mars",
+    "text": "Sand trapped inside an unnamed crater in the southern highlands, with smaller ridges shaped by the wind.",
+    "credit": "NASA/JPL-Caltech/Univ. of Arizona",
+    "url": "https://images.nasa.gov/details/PIA19941",
+    "img": "img/nasa-PIA19941.webp",
+    "w": 1600,
+    "h": 1000
+   },
+   "b": {
+    "src": "cdc",
+    "id": "8809",
+    "title": "Skin of a mite",
+    "text": "The ridged outer shell of a mite found on a lizard. The picture is about 23 micrometres wide.",
+    "credit": "Janice Haney Carr, CDC Public Health Image Library, public domain",
+    "url": "https://wwwn.cdc.gov/phil/Details.aspx?pid=8809",
+    "img": "img/cdc-8809.webp",
+    "w": 1600,
+    "h": 937
+   }
+  },
+  {
+   "a": {
+    "src": "nasa",
+    "id": "PIA10372",
+    "title": "Omega Centauri",
+    "text": "A cluster of millions of stars, seen in infrared light by the Spitzer Space Telescope.",
+    "credit": "NASA/JPL-Caltech/NOAO/AURA/NSF",
+    "url": "https://images.nasa.gov/details/PIA10372",
+    "img": "img/nasa-PIA10372.webp",
+    "w": 1400,
+    "h": 1400
+   },
+   "b": {
+    "src": "nffa",
+    "id": "Particles/L2_71b6c06d1533dcded7e9dc7551676442/633049600/667981",
+    "title": "Particles",
+    "text": "The archive does not say what they are. The picture is about 1.3 micrometres wide.",
+    "credit": "Aversa, Modarres, Cozzini and Ciancio, NFFA-Europe SEM dataset, CC BY 4.0, label cropped",
+    "url": "https://b2share.eudat.eu/records/t2v4p-2x965",
+    "img": "img/nffa-L2_71b6c06d1533dcded7e9dc7551676442.webp",
+    "w": 1024,
+    "h": 634
+   }
+  }
+ ]
+}

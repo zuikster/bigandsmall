@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Big and Small</title>
+<meta name="description" content="Six pairs of pictures a day: a NASA photograph beside a picture made through a microscope.">
+<meta name="claude:search" content="Six new diptychs a day on white, one per screen, setting the very large beside the very small. The left panel is a NASA photograph; the right is a picture made through a microscope that echoes its form. Roll over or tap a picture for its caption. Scroll, use the arrow keys or the menu to move; the menu also opens a calendar of past days and the credits, and can be hidden.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:#fff;color:#000}
+body{font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{height:100svh;overflow-y:auto;scroll-snap-type:y mandatory;outline:0;scrollbar-width:none}
+main::-webkit-scrollbar{display:none}
+/* --l is the room the menu takes at the left, --d at the bottom on phones */
+main{--l:172px;--d:0px}main.bare{--l:0px}
+section{height:100svh;padding-left:var(--l);display:flex;align-items:center;justify-content:center;gap:6px;scroll-snap-align:start;scroll-snap-stop:always}
+/* both panels share one height, and nothing is cropped: --s is the sum of the two width/height ratios */
+figure{position:relative;margin:0;overflow:hidden;height:min(84svh,calc((100vw - 70px - var(--l))/var(--s)));aspect-ratio:var(--r);background:#eee}
+figure>button{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:default}
+img{display:block;width:100%;height:100%}
+figcaption{position:absolute;left:0;right:0;bottom:0;max-height:100%;overflow-y:auto;padding:14px 18px 16px;background:rgb(0 0 0/.8);color:#fff;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}
+figcaption b{display:block;font-size:17px;line-height:1.25;font-weight:600}
+figcaption p{margin:5px 0 0;max-width:36em}
+figcaption a{display:inline-block;margin-top:7px;font-size:13px;color:#d6d6d6;text-underline-offset:3px}
+figure.on figcaption,figure:has(:focus-visible) figcaption{visibility:visible;opacity:1}
+@media(hover:hover){figure:hover figcaption{visibility:visible;opacity:1}}
+.b{font:inherit;font-size:13px;color:#000;background:#eee;border:0;border-radius:8px;padding:0 14px;min-height:44px;cursor:pointer}
+.b:hover,.b[aria-pressed=true]{background:#ddd}
+#ui{position:fixed;top:12px;left:12px;z-index:30;display:flex;flex-direction:column;gap:8px;width:172px}
+#ui i{font-style:normal}
+#cal{background:#fff;padding:4px 0;width:300px}
+#cal header{display:flex;align-items:center;justify-content:space-between;font-size:13px}
+#grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font-size:13px}
+#grid span{color:#6b6b6b;line-height:32px}
+#grid button{font:inherit;color:inherit;min-height:40px;padding:0;border:0;background:none;border-radius:8px}
+#grid button:disabled{color:#b5b5b5}
+#grid button:not(:disabled){background:#eee;cursor:pointer}
+#grid button[aria-current]{background:#000;color:#fff}
+#about{position:fixed;inset:0;z-index:20;background:#fff;overflow-y:auto}
+#about article{max-width:940px;padding:24px 24px 64px 208px}
+#about h1{font-size:21px;line-height:1.25;font-weight:600;margin:0 0 14px}
+#about h2{font-size:15px;font-weight:600;margin:32px 0 10px}
+#about p{margin:0;max-width:36em}#about p+p{margin-top:12px}
+#about a{color:inherit;text-underline-offset:3px}
+#about ol{list-style:none;margin:0;padding:0;font-size:13px}
+#about li{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;padding:9px 0}
+#about li b{display:block;font-weight:600}
+#shut{margin-top:28px}
+#tip{position:fixed;left:0;right:0;bottom:24px;z-index:40;width:fit-content;margin:auto;padding:3px 10px;border-radius:8px;background:#fff;font-size:13px;text-align:center;pointer-events:none}
+#tip:empty{display:none}
+.b:focus-visible,#about a:focus-visible{outline:2px solid #000;outline-offset:3px;box-shadow:none}#about h1:focus{outline:0;box-shadow:none}
+@media(orientation:portrait){#ui{top:auto;bottom:12px;right:12px;width:auto;flex-direction:row}#ui>button{flex:1;padding:0 6px}#ui{flex-wrap:wrap}#ui>button>i{display:none}#cal{order:-1;width:100%;max-width:360px;padding:10px;margin:auto}#about article{padding:24px 20px 100px}#tip{bottom:16px}}
+@media(max-width:600px){#about li{grid-template-columns:1fr}}
+figure :focus-visible{outline:3px solid #fff;outline-offset:-5px;box-shadow:inset 0 0 0 2px #000}
+main:focus-visible{outline:0;box-shadow:none}
+@media(prefers-reduced-motion:reduce){figcaption{transition:none}}
+/* phones on their side: the calendar opens beside the menu, and captions are smaller */
+@media(orientation:landscape) and (max-height:560px){#cal{position:fixed;top:4px;left:196px;padding:8px;border-radius:8px}#grid button{min-height:36px}#grid span{line-height:26px}figcaption{padding:8px 12px 9px;font-size:13px;line-height:1.35}figcaption b{font-size:14px}figcaption p{margin-top:2px}figcaption a{margin-top:3px;font-size:12px}}
+@media(orientation:portrait){main{--l:0px;--d:64px}main.bare{--d:0px}
+section{flex-direction:column;padding-bottom:var(--d)}
+/* stacked: both panels share one width */
+figure{height:auto;width:min(calc(100vw - 32px),calc((100svh - 60px - var(--d))/var(--v)))}
+figcaption{padding:10px 14px 12px;font-size:14px}figcaption b{font-size:16px}}
+</style></head><body>
+<main id="m" tabindex="0" aria-label="Diptychs"></main>
+<div id="about" role="dialog" aria-label="About this work" hidden><article>
+<h1 tabindex="-1">Big and Small</h1>
+<p>A project by <a href="https://yurenev.com" target="_blank" rel="noopener">Alexey Yurenev</a>.</p>
+<p>Six new pairs every morning. Each sets a picture of something very large beside a picture of something very small. The large ones come from NASA: planets, moons, storms and rivers seen from spacecraft. The small ones were made through microscopes. The date opens a calendar of past days.</p>
+<p>Pictures are drawn at random from the archives below, then matched by shape, colour and texture by an AI, Claude, made by Anthropic. Claude also writes the captions from the archives’ own records. Many microscope pictures are coloured afterwards, and some of NASA’s colours are adjusted too.</p>
+<h2>Sources</h2>
+<p><a href="https://images.nasa.gov/" target="_blank" rel="noopener">NASA Image and Video Library</a>. NASA does not sponsor or endorse this project.</p>
+<p><a href="https://wellcomecollection.org/images" target="_blank" rel="noopener">Wellcome Collection</a>, used under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> where the credit says so.</p>
+<p><a href="https://www.cellimagelibrary.org/" target="_blank" rel="noopener">Cell Image Library</a>, only pictures it lists as public domain.</p>
+<p><a href="https://wwwn.cdc.gov/phil/" target="_blank" rel="noopener">CDC Public Health Image Library</a>, only pictures it lists as public domain. They are free of charge there. CDC does not endorse this project.</p>
+<p><a href="https://doi.org/10.23728/b2share.72758204db9044ab8b3e6b6c4d2eb576" target="_blank" rel="noopener">NFFA-Europe Majority SEM Dataset</a> by Rossella Aversa, Mohammad Hadi Modarres, Stefano Cozzini and Regina Ciancio, used under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
+<p>Pictures have been resized. Where a microscope had printed a label along the edge, it has been cropped off.</p>
+<h2 id="when"></h2>
+<ol id="list"></ol>
+<button id="shut" class="b">Back</button>
+</article></div>
+<div id="ui"><button id="next" class="b">Next<i> pair</i></button><button id="prev" class="b">Previous<i> pair</i></button><button id="date" class="b" aria-expanded="false" aria-controls="cal"></button><button id="info" class="b" aria-pressed="false">Info</button><button id="hide" class="b">Hide<i> buttons</i></button><div id="cal" hidden><header><button id="pm" class="b" aria-label="Previous month">Back</button><span id="mon"></span><button id="nm" class="b" aria-label="Next month">Next</button></header><div id="grid"></div></div></div>
+<p id="tip" role="status"></p>
+<script src="days.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), m=$('m'), el=(t,p={})=>Object.assign(document.createElement(t),p);
+const close=k=>document.querySelectorAll('figure.on').forEach(f=>{if(f!==k){f.classList.remove('on'); f.firstElementChild.setAttribute('aria-expanded',false)}});
+const M='January February March April May June July August September October November December'.split(' ');
+const nice=d=>{const[y,m,k]=d.split('-').map(Number);return M[m-1]+' '+k+', '+y};
+// the newest day that has begun where the visitor is; if none has, the first
+const T=new Date(), now=`${T.getFullYear()}-${String(T.getMonth()+1).padStart(2,'0')}-${String(T.getDate()).padStart(2,'0')}`, KEYS=Object.keys(DAYS).sort();
+let day=KEYS.filter(d=>d<=now).pop()||KEYS[0], view, to=0;
+const show=()=>{m.replaceChildren(); $('list').replaceChildren(); m.scrollTop=0; to=0; $('when').textContent='Pictures, '+nice(day);
+const [y,mo,k]=day.split('-').map(Number); $('date').textContent=matchMedia('(orientation:portrait)').matches?M[mo-1].slice(0,3)+' '+k:nice(day); $('date').setAttribute('aria-label','Choose a day. Showing '+nice(day));
+DAYS[day].forEach((d,n)=>{
+  const s=el('section'), a=d.a.w/d.a.h, b=d.b.w/d.b.h;
+  s.style.setProperty('--s',a+b); s.style.setProperty('--v',1/a+1/b);
+  [d.a,d.b].forEach((x,j)=>{
+    const f=el('figure'), k=el('button',{type:'button'}), c=el('figcaption',{id:'c'+n+'-'+j});
+    f.style.setProperty('--r',x.w/x.h); k.setAttribute('aria-expanded',false); k.setAttribute('aria-controls',c.id);
+    k.append(el('img',{src:x.img,alt:x.title,loading:n?'lazy':'eager'}));
+    c.append(el('b',{textContent:x.title}),el('p',{textContent:x.text}),el('a',{href:x.url,textContent:x.credit,target:'_blank',rel:'noopener'}));
+    // a tap toggles the caption; a mouse only needs to roll over
+    let touch=false; k.onpointerdown=e=>touch=e.pointerType!=='mouse';
+    k.onclick=e=>{if(e.detail&&!touch)return; close(f); k.setAttribute('aria-expanded',f.classList.toggle('on'))};
+    f.append(k,c); s.append(f);
+  });
+  m.append(s);
+  const l=el('li'); for(const x of [d.a,d.b]){const v=el('div'); v.append(el('b',{textContent:x.title}),el('a',{href:x.url,textContent:x.credit,target:'_blank',rel:'noopener'})); l.append(v)} $('list').append(l);
+})};
+const cal=()=>{
+  const[y,mo]=view, g=$('grid'), n=new Date(y,mo,0).getDate(), o=new Date(y,mo-1,1).getDay();
+  $('mon').textContent=M[mo-1]+' '+y; g.replaceChildren(...'SMTWTFS'.split('').map(c=>el('span',{textContent:c})),...Array.from({length:o},()=>el('i')));
+  for(let i=1;i<=n;i++){const d=`${y}-${String(mo).padStart(2,'0')}-${String(i).padStart(2,'0')}`, b=el('button',{type:'button',textContent:i,disabled:!DAYS[d]||d>now&&d!==day});
+    b.setAttribute('aria-label',nice(d)); if(d===day)b.setAttribute('aria-current','date'); b.onclick=()=>{day=d; if(!$('about').hidden)about(false); show(); pick(false); $('date').focus()}; g.append(b)}
+};
+const pick=v=>{$('cal').hidden=!v; $('date').setAttribute('aria-expanded',v); if(v){view=day.split('-').slice(0,2).map(Number); cal()}};
+const month=k=>{let[y,mo]=view; mo+=k; if(mo<1){mo=12;y--} if(mo>12){mo=1;y++} view=[y,mo]; cal()};
+$('date').onclick=()=>pick($('cal').hidden); $('pm').onclick=()=>month(-1); $('nm').onclick=()=>month(1);
+let tt; const tip=t=>{clearTimeout(tt); $('tip').textContent=t; if(t)tt=setTimeout(()=>$('tip').textContent='',3500)};
+const menu=v=>{pick(false); $('ui').hidden=!v; m.classList.toggle('bare',!v); if(!v)m.focus({preventScroll:true}); tip(v?'':matchMedia('(hover:none)').matches?'Tap the white to bring the buttons back':'Press H or click the white to bring the buttons back')};
+const about=v=>{close(); pick(false); $('about').hidden=!v; m.inert=v; $('info').setAttribute('aria-pressed',v); if(v){$('about').scrollTop=0; $('about').querySelector('h1').focus({preventScroll:true})}else m.focus({preventScroll:true})};
+m.addEventListener('click',e=>{if(!$('cal').hidden)return pick(false); if(e.target.closest('figure'))return; if($('ui').hidden)menu(true); else close()});
+$('about').addEventListener('click',e=>{if(e.target.closest('a,button'))return; if($('ui').hidden)menu(true); else if(!e.target.closest('article'))about(false)});
+$('info').onclick=()=>about($('about').hidden); $('shut').onclick=()=>about(false); $('hide').onclick=()=>menu(false);
+// from the last pair, Next goes round to the first
+let still; m.addEventListener('scroll',()=>{clearTimeout(still); still=setTimeout(()=>to=Math.round(m.scrollTop/m.clientHeight),150)});
+const go=(k,round)=>{close(); pick(false); if(!$('about').hidden)about(false); const n=DAYS[day].length; to=round?(to+k+n)%n:Math.max(0,Math.min(n-1,to+k));
+  m.scrollTo({top:to*m.clientHeight,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+$('next').onclick=()=>go(1,true); $('prev').onclick=()=>go(-1,true);
+addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key==='h'||e.key==='H')return menu($('ui').hidden);
+  if(e.key==='Escape'&&!$('cal').hidden){pick(false); return $('date').focus()}
+  if(e.key==='Escape')return $('about').hidden?close():about(false);
+  if(!$('about').hidden||!$('cal').hidden)return;
+  const k={ArrowRight:1,ArrowDown:1,PageDown:1,ArrowLeft:-1,ArrowUp:-1,PageUp:-1}[e.key]; if(k){e.preventDefault();go(k)}
+});
+show(); m.focus({preventScroll:true});
+}
+</script></body></html>
