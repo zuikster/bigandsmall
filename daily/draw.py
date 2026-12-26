@@ -2,7 +2,7 @@
 
 python3 daily/draw.py WORKDIR     writes candidates.json, a preview of each and contact sheets into WORKDIR
 """
-import json, re, subprocess, sys
+import json, os, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import archives as A
@@ -21,8 +21,16 @@ def draw(k):
         return []
 
 
-with ThreadPoolExecutor(5) as t:
-    found = [c for l in t.map(draw, HOW_MANY) for c in l if (c['src'], c['id']) not in used]
+# An archive that is down or very slow is left out, so one of them cannot stop the day.
+WAIT = 80
+pool, end = ThreadPoolExecutor(len(HOW_MANY)), time.time() + WAIT
+jobs = {k: pool.submit(draw, k) for k in HOW_MANY}
+found = []
+for k, j in jobs.items():
+    try:
+        found += [c for c in j.result(max(0, end - time.time())) if (c['src'], c['id']) not in used]
+    except TimeoutError:
+        print(k, 'left out: no answer within', WAIT, 'seconds')
 
 
 def save(ic):
@@ -45,3 +53,5 @@ for name, want in (('sheet_nasa', lambda c: c['src'] == 'nasa' and not c.get('mi
     if files:
         subprocess.run(['montage', '-label', '%t', *files, '-thumbnail', '200x170', '-geometry', '204x174+2+2', '-tile', '10x', '-pointsize', '13', str(work / (name + '.jpg'))], check=True)
 print({k: sum(c['src'] == k for c in found) for k in A.SOURCES}, 'in', work)
+sys.stdout.flush()
+os._exit(0)  # do not wait for an archive that never answered
